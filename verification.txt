@@ -1,0 +1,15 @@
+Python 3.12.16
+SymPy 1.14.0
+All seven nonempty principal minors: 1,1,1; 10,10,10; -80.
+Hence no nonzero complex vector can be a common zero.
+Jacobian SOS identity and its exact boundary factorisation passed.
+Six real critical points have six distinct images, all away from [1:0:0].
+  (y^2, z^2) = (0, 0): 1 complex point(s), 1 real.
+  (y^2, z^2) = (3/2 - 3*sqrt(5)/2, 0): 2 complex point(s), 0 real.
+  (y^2, z^2) = (0, 3/2 + 3*sqrt(5)/2): 2 complex point(s), 2 real.
+  (y^2, z^2) = (3*sqrt(5)/10 + 3/2, 3/2 - 3*sqrt(5)/10): 4 complex point(s), 4 real.
+The sample fibre has nine distinct transverse points, seven real.
+The two orthogonal coordinate changes match Kalaj-Zhu, section 6.1.
+All exact algebraic checks passed.
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+'Blekherman73.jacobian_sos_coefficients' does not depend on any axioms
