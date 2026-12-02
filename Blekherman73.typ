@@ -1,66 +1,71 @@
-#set document(title: "Blekherman 猜想 7.3 的三元三次反例", author: "研究札记", keywords: ("ternary cubics", "real fibers", "sum of squares"))
-#set page(paper: "a4", margin: (x: 25mm, top: 23mm, bottom: 21mm), footer: context align(center, text(size: 8.5pt, fill: rgb("526471"))[#counter(page).display("1")]))
-#set text(font: ("Libertinus Serif", "Noto Serif CJK SC"), lang: "zh", region: "CN", size: 12pt, fill: rgb("202727"))
-#set par(justify: true, leading: 0.82em, spacing: 0.81em)
-#show heading.where(level: 1): h => block(above: 13pt, below: 6pt, text(font: ("Libertinus Sans", "Noto Sans CJK SC"), weight: "bold", size: 15pt, fill: rgb("224B49"), h.body))
-#let ref(n, body) = grid(columns: (1.7em, 1fr), gutter: 3pt, [\[#n\]], body)
-#align(center)[#text(size: 20pt, weight: "bold")[Blekherman 猜想 7.3 的三元三次反例]\
+#set document(title: "A ternary cubic counterexample to Blekherman’s Conjecture 7.3", keywords: ("ternary cubics", "real fibers", "sums of squares"))
+#set page(paper: "a4", margin: (x: 25mm, top: 23mm, bottom: 21mm), numbering: "1")
+#set text(font: "Libertinus Serif", lang: "en", size: 11.5pt)
+#set par(justify: true, leading: 0.65em, spacing: 0.65em)
+#set heading(numbering: "1.")
+#align(center)[#text(size: 20pt, weight: "bold")[A ternary cubic counterexample to\ Blekherman’s Conjecture 7.3]\
 #v(4pt)
-#text(size: 11pt)[实射影平面上三次映射的七点纤维]\
-#v(3pt)
-#text(size: 9pt, fill: rgb("526471"))[研究札记　·　2026 年 12 月 2 日]]
-#v(9pt)
-*摘要*　构造一个无复基点的实三元三次型空间 $W$。其中每一对横截相交的三次曲线恰有七个实交点和一对非实共轭交点。证明先以平方和恒等式确定射影映射的六个实临界点，再由一个显式纤维求出所有实正则值的原像个数。这给出 Blekherman 猜想 7.3 在三元六次平方和情形中的反例。
+#text(size: 12pt)[Seven real points in the fibers of a cubic map of the real projective plane]\
+#text(size: 10pt)[Research note · December 2, 2026]]
+#v(8pt)
+*Abstract.* We exhibit a three-dimensional space of real ternary cubics with no common complex projective zero. Every transverse intersection of two of its members consists of seven real points and one nonreal conjugate pair. A sum-of-squares identity identifies the six real critical points of the associated projective map. Counting the points in one explicit fiber then determines the number of real preimages of every real regular value. This gives a counterexample to the ternary case of Blekherman’s Conjecture 7.3.
 
-= 1　猜想与反例
-用 $H_(n,d)$ 表示 $n$ 个变量、次数为 $d$ 的实齐次多项式空间。Blekherman 在讨论非负多项式与平方和的对偶锥时提出如下猜想 [1，第 635 页]。对 $(n,2d)=(3,6)$ 或 $(4,4)$，设 $W subset H_(n,d)$ 的维数为 $n$，且 $W$ 中各式在复射影空间没有公共零点。若从 $W$ 选出的任意 $n-1$ 个横截相交的型至多有一对非实共轭交点，则存在一组横截相交的型，其交点全部为实点。
+= The conjecture and the counterexample
+Let $H_(n,d)$ denote the space of real homogeneous polynomials of degree $d$ in $n$ variables. Blekherman proposed the following conjecture in his study of nonnegative polynomials and the dual cone of sums of squares [1, p. 635].
 
-在 $(n,d)=(3,3)$ 时，“横截”要求两个方程在每个复射影交点处的局部微分线性无关。由贝祖定理，此时恰有九个互异的复射影交点。下面的空间使每一次横截交都恰好留下两个非实点。
+*Conjecture 7.3 (Blekherman).* Suppose $(n,2d)$ is $(3,6)$ or $(4,4)$. Let $W subset H_(n,d)$ be an $n$-dimensional subspace with no common complex projective zero. Suppose every transverse intersection of $n-1$ members of $W$ contains at most one pair of nonreal conjugate points. Then some $n-1$ members intersect transversely in real points only.
 
-*定理。* 设 $phi=(1+sqrt(5))/2$，令 $F_1,F_2,F_3$ 分别为
-$ x(x^2-3phi y^2+3phi^(-1)z^2), quad y(y^2-3phi z^2+3phi^(-1)x^2), $
-$ z(z^2-3phi x^2+3phi^(-1)y^2). $
-则 $W=op("span")_RR {F_1,F_2,F_3}$ 满足上述猜想的两个假设，但其中任意横截交都恰有七个实点。
+For ternary cubics, transversality means that the differentials of the two local equations are independent at every complex projective intersection point. By Bézout’s theorem, such an intersection consists of nine distinct points.
 
-= 2　复基点与射影映射
-三个纯立方项分别出现，故三式线性无关。设 $F=(F_1,F_2,F_3)$。假定 $F(x,y,z)=0$，在向量 $(x,y,z)$ 的非零坐标支集 $I$ 上逐分量除以相应坐标，便得到关于非零坐标平方的齐次线性系统。其系数矩阵是
-$ M=mat(1,-3phi,3/phi; 3/phi,1,-3phi; -3phi,3/phi,1) $
-的主子矩阵 $M_(I,I)$。由 $phi^2=phi+1$，一阶、二阶和三阶主子式分别为 $1,10,-80$。因此支集只能为空，三式无复射影基点，给出映射 $f:bb(P)^2_CC -> bb(P)^2_CC$，其坐标式为 $f([u])=[F(u)]$。
+*Theorem.* Set $phi=(1+sqrt(5))/2$ and define
+$ F_1 &= x(x^2-3phi y^2+3phi^(-1)z^2), \
+  F_2 &= y(y^2-3phi z^2+3phi^(-1)x^2), \
+  F_3 &= z(z^2-3phi x^2+3phi^(-1)y^2). $
+The space $W=op("span")_RR {F_1,F_2,F_3}$ satisfies both hypotheses of the conjecture. Every transverse intersection of two of its members has exactly seven real points.
+
+= Complex base points and the projective map
+Each generator contains a pure cube absent from the other two, so the three generators are linearly independent. Write $F=(F_1,F_2,F_3)$. Suppose $F(x,y,z)=0$, and let $I$ index the nonzero coordinates. Divide each equation indexed by $I$ by its corresponding coordinate. The resulting homogeneous linear system in the squares of those coordinates has coefficient matrix $M_(I,I)$, where
+$ M=mat(1,-3phi,3/phi; 3/phi,1,-3phi; -3phi,3/phi,1). $
+Using $phi^2=phi+1$, the principal minors of orders one, two and three are respectively $1$, $10$ and $-80$. Every nonempty support therefore leads to a contradiction. The forms have no complex projective base point and define a map $f:bb(P)^2_CC -> bb(P)^2_CC$ by $f([u])=[F(u)]$.
 #pagebreak()
-= 3　实临界值
-由欧拉恒等式 $D F(u)u=3F(u)$，径向直线在微分下映到非零径向直线。取两端模去径向直线的商空间，便知 $f$ 在 $[u]$ 处的微分可逆当且仅当 $det D F(u) != 0$。令
-$ H_1=x(x^2-phi^(-2)y^2-phi^2 z^2), $
-并以循环置换定义 $H_2,H_3$。利用 $phi^2=phi+1$，直接展开行列式得到
+= Real critical values
+Euler’s identity $D F(u)u=3F(u)$ shows that the derivative maps the radial line isomorphically onto the radial line at the image. Passing to the quotient by these lines shows that the derivative of $f$ at $[u]$ is invertible exactly when $det D F(u)!=0$. Put
+$ H_1=x(x^2-phi^(-2)y^2-phi^2z^2), $
+and define $H_2,H_3$ by cyclic permutation. Expanding the determinant and using $phi^2=phi+1$ gives
 $ -(1/27)det D F=H_1^2+H_2^2+H_3^2+20x^2 y^2 z^2. $
-故实临界点至少有一个坐标为零。若 $z=0$，方程 $H_1=H_2=0$ 强制 $x,y$ 均非零，且 $y=plus.minus phi x$。再对坐标作循环置换，实临界点集 $K$ 恰为下列六点。
+At a real critical point at least one coordinate must vanish. If $z=0$, the equations $H_1=H_2=0$ force $x,y$ to be nonzero and $y=plus.minus phi x$. These two solutions and their cyclic permutations give exactly six real critical points:
 $ [1:plus.minus phi:0], quad [0:1:plus.minus phi], quad [plus.minus phi:0:1]. $
-记 $D=f(K)$。实射影平面移去有限集 $D$ 后仍道路连通。每个 $b in bb(P)^2_RR without D$ 的实原像均为微分可逆点。由于实射影平面紧，实原像有限，且其个数在 $b$ 的邻域内恒定。在各原像处用逆函数定理取两两不交的邻域，其并的补集紧，像避开 $b$，故可缩小目标邻域以排除其他原像。连通性遂给出全体 $b in bb(P)^2_RR without D$ 上相同的实原像个数。
 
-= 4　一个可手算的纤维
-取 $b_0=[1:0:0]$。其纤维由 $F_2=F_3=0$ 给出。若 $x=0$，只有 $y=z=0$ 能满足这两个方程（两坐标均非零时，平方变量系数行列式为 $10$），故可置 $x=1$。此时
+Let $D$ be the set of their images. The complement of this finite set in the real projective plane is path-connected. For a point $b$ in that complement, its real fiber is compact and discrete, hence finite. Choose pairwise disjoint inverse-function neighborhoods around its real preimages. The complement of their union is compact, and its image misses $b$. A small enough neighborhood of $b$ avoids that image and lies in the image of each inverse-function neighborhood. Thus the number of real preimages is locally constant. By connectedness it is constant throughout $bb(P)^2_RR without D$.
+
+= An explicit fiber
+Take $b_0=[1:0:0]$. Its fiber is cut out by $F_2=F_3=0$. Throughout the fiber $F_1!=0$, so $x!=0$ and we may set $x=1$. The two equations become
 $ y(y^2-3phi z^2+3/phi)=0, quad z(z^2-3phi+3y^2/phi)=0. $
-按 $y,z$ 是否为零分类，得到全部解。表中两个符号可独立选取。
+Splitting according to whether $y$ and $z$ vanish gives the following complete list. The two signs in the last row may be chosen independently.
 
-#align(center, table(columns: (auto, auto, auto), inset: (x: 11pt, y: 3pt), align: (left, center, center), stroke: none,
- table.hline(stroke: 0.6pt), [*解 $(y,z)$*], [*实点数*], [*非实点数*], table.hline(stroke: 0.35pt),
- [$(0,0)$], [1], [0], [$(plus.minus sqrt(-3/phi),0)$], [0], [2], [$(0,plus.minus sqrt(3phi))$], [2], [0],
- [$(plus.minus sqrt(frac(3(phi+2),5)),plus.minus sqrt(frac(3(3-phi),5)))$], [4], [0],table.hline(stroke: 0.6pt)))
+#align(center, table(columns: (auto,auto,auto), inset: (x: 11pt,y: 4pt), align:(left,center,center), stroke:none,
+table.hline(stroke:0.65pt), [*Solutions $(y,z)$*],[*Real points*],[*Nonreal points*],table.hline(stroke:0.35pt),
+[$(0,0)$],[1],[0],[$(plus.minus i sqrt(3/phi),0)$],[0],[2],[$(0,plus.minus sqrt(3phi))$],[2],[0],
+[$(plus.minus sqrt(3(phi+2)/5),plus.minus sqrt(3(3-phi)/5))$],[4],[0],table.hline(stroke:0.65pt)))
 
-最后一行由系数行列式为 $10$ 的二元一次方程组求得，且 $1<phi<2$。因此共有七个实点、一对非实共轭点。对照第 3 节的临界点表，只须考察 $y=0$ 的两个非轴实点，其 $z^2=3phi$，而这一坐标平面内临界点的 $z^2=phi^(-2)$（取 $x=1$）。故 $b_0$ 不属于 $D$。
+When $y z!=0$, the linear system in $y^2,z^2$ has determinant $10$ and gives the last row. Both squares are positive since $1<phi<2$. The count is seven real points and one nonreal conjugate pair. To see directly that $b_0$ avoids $D$, compare the real solutions with the list of critical points. The only candidates have $y=0$ and $z^2=3phi$, whereas a critical point with $x=1$ and $y=0$ has $z^2=phi^(-2)$.
 #pagebreak()
-= 5　从一个纤维到全部横截交
-设 $P,Q in W$ 是线性无关的实三次型，可写为 $P=L_1(F), Q=L_2(F)$，其中 $L_1,L_2$ 是线性无关的实线性型。两条目标射影直线相交于唯一的实点 $b$，且
-$ V_(CC) (P,Q)=f^(-1)(b). $
-反之，每个实点 $b$ 均可由两条这样的实直线切出。在线性型 $L_0(b) != 0$ 所定的仿射坐标片中，$L_1/L_0,L_2/L_0$ 为 $b$ 处的局部坐标。它们拉回后就是 $P/(L_0(F)),Q/(L_0(F))$。因此，横截相交等价于 $f$ 在纤维的每个复点微分可逆。线性相关的两式不构成横截交。
+= From one fiber to all transverse intersections
+Let $P,Q in W$ be independent. Write $P=L_1(F)$ and $Q=L_2(F)$ for independent real linear forms $L_1,L_2$. Their two lines in the target meet at a unique real point $b$, and
+$ V_CC (P,Q)=f^(-1)(b). $
+Conversely, two real lines through any real point $b$ cut it out in this way. Choose a linear form $L_0$ with $L_0(b)!=0$. The ratios $L_1/L_0$ and $L_2/L_0$ are local coordinates at $b$. Their pullbacks are $P/L_0(F)$ and $Q/L_0(F)$. Consequently $P,Q$ intersect transversely exactly when the derivative of $f$ is invertible at every complex point of the fiber. A linearly dependent pair cannot intersect transversely.
 
-若 $P,Q$ 横截，则 $b$ 避开实临界值集 $D$。由第 3、4 节的计数，这个纤维恰有七个实点。贝祖定理给出的九个互异复交点中，其余两个点在复共轭作用下互换。第 4 节的纤维本身即为一次横截交。两三次式的公共零集有限，表中九个解互异，贝祖定理迫使每一交点的重数恰为一。综上，$W$ 满足至多一对非实共轭点的要求，但没有全实横截交。#h(1fr) $square.stroked$
+For a transverse pair, $b$ therefore avoids the real critical values $D$. Sections 3 and 4 imply that its fiber has seven real points. Bézout’s theorem gives nine distinct complex intersection points in all. The two remaining points are exchanged by complex conjugation.
 
-= 6　构造来源与结论范围
-这个三维空间已见于 Hitchin [2，命题 3–4] 对正二十面体六条轴的研究。Kalaj 与 Zhu [3，第 6.1 节] 给出了与本文的 $F$ 正交等价的三次映射，并证明雅可比在球面上的零点恰为正二十面体的十二个顶点。配套代码核对了两个坐标表示的等价性。这里用该空间反驳猜想 7.3 所需的另两步，是排除复基点，并证明横截纤维恰有七个实点。
+The fiber in Section 4 is itself transverse. Its nine listed solutions are distinct and exhaust the intersection, so the cubics have no common component. Their total intersection multiplicity is nine by Bézout’s theorem. Each point must therefore have multiplicity one. This proves that $W$ satisfies the bound of one nonreal conjugate pair, while admitting no entirely real transverse intersection. #h(1fr) $square.stroked$
 
-结论限于三元三次型空间，对应原猜想的 $(n,2d)=(3,6)$ 分支。单个反例即已推翻原猜想的普遍陈述。$(4,4)$ 分支需另行研究。文献归属以所列来源为准，本札记未经过同行评审。
+= Sources and scope
+Hitchin [2, Propositions 3–4] studied this three-dimensional space in connection with the six axes of the regular icosahedron. Kalaj and Zhu [3, Section 6.1] gave a cubic map orthogonally equivalent to $F$ and showed that its Jacobian vanishes on the unit sphere exactly at the twelve vertices of an icosahedron. The accompanying symbolic calculation checks the change of coordinates. To apply this space to Conjecture 7.3, we also ruled out complex base points and counted the real points in every transverse fiber.
 
-= 参考文献
-#ref(1)[G. Blekherman, “Nonnegative polynomials and sums of squares,” _Journal of the American Mathematical Society_ *25* (2012), 617–635. #link("https://doi.org/10.1090/S0894-0347-2012-00733-4")[DOI 10.1090/S0894-0347-2012-00733-4].]
-#ref(2)[N. Hitchin, “Spherical harmonics and the icosahedron,” _Groups and Symmetries_, CRM Proceedings & Lecture Notes *47* (2009), 215–231. #link("https://arxiv.org/abs/0706.0088")[arXiv:0706.0088].]
-#ref(3)[D. Kalaj and J.-F. Zhu, “A Lewy theorem for harmonic quasiregular mappings in three-space,” preprint (2026), §6.1. #link("https://arxiv.org/html/2607.04720v3")[arXiv:2607.04720v3].]
+The counterexample disproves the conjecture as stated by settling its $(n,2d)=(3,6)$ case. The $(4,4)$ case requires a separate argument. This research note has not undergone peer review.
+
+#heading(numbering:none)[References]
+#let ref(n,body)=grid(columns:(1.8em,1fr),[\[#n\]],body)
+#ref(1)[G. Blekherman. Nonnegative polynomials and sums of squares. _Journal of the American Mathematical Society_ *25* (2012), 617–635. #link("https://doi.org/10.1090/S0894-0347-2012-00733-4")[DOI 10.1090/S0894-0347-2012-00733-4].]
+#ref(2)[N. Hitchin. Spherical harmonics and the icosahedron. In _Groups and Symmetries_, CRM Proceedings & Lecture Notes *47* (2009), 215–231. #link("https://arxiv.org/abs/0706.0088")[arXiv:0706.0088].]
+#ref(3)[D. Kalaj and J.-F. Zhu. A Lewy theorem for harmonic quasiregular mappings in three-space. Preprint (2026), Section 6.1. #link("https://arxiv.org/html/2607.04720v3")[arXiv:2607.04720v3].]
